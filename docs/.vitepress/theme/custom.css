@@ -1,51 +1,807 @@
-:root {
-  --vp-c-brand-1: #0284c7;
-  --vp-c-brand-2: #0ea5e9;
-  --vp-c-brand-3: #0369a1;
-  --vp-c-brand-soft: rgba(14, 165, 233, 0.12);
+/* ==========================================================================
+   shadcn/ui Neutral OKLCH Design System for VitePress
+   Aligned with shell-echo/browser-client-monorepo (shadcn preset, Inter)
+   ========================================================================== */
 
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #0f172a 15%, #0284c7 65%, #38bdf8 100%);
-  --vp-home-hero-image-background-image: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.24), rgba(15, 23, 42, 0.08) 55%, transparent 74%);
-  --vp-home-hero-image-filter: blur(48px);
+:root {
+  color-scheme: light;
+
+  /* Core shadcn/ui tokens (Light) */
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.96 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.985 0 0);
+
+  /* Typography */
+  --vp-font-family-base: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --vp-font-family-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco,
+    Consolas, 'Liberation Mono', monospace;
+
+  /* VitePress surface tokens mapped to shadcn */
+  --vp-c-bg: var(--background);
+  --vp-c-bg-alt: var(--sidebar);
+  --vp-c-bg-elv: var(--popover);
+  --vp-c-bg-soft: var(--muted);
+
+  --vp-c-text-1: var(--foreground);
+  --vp-c-text-2: var(--muted-foreground);
+  --vp-c-text-3: oklch(0.65 0 0);
+
+  --vp-c-border: var(--border);
+  --vp-c-divider: var(--border);
+  --vp-c-gutter: var(--border);
+
+  /* Monochrome primary brand (shadcn Neutral) */
+  --vp-c-brand-1: var(--primary);
+  --vp-c-brand-2: oklch(0.32 0 0);
+  --vp-c-brand-3: var(--primary);
+  --vp-c-brand-soft: var(--muted);
+
+  /* VitePress components */
+  --vp-nav-height: 56px;
+  --vp-nav-bg-color: color-mix(in oklab, var(--background) 82%, transparent);
+  --vp-sidebar-bg-color: var(--background);
+  --vp-code-block-bg: oklch(0.98 0 0);
+  --vp-code-bg: var(--muted);
+  --vp-code-color: var(--foreground);
+  --vp-code-tab-bg: oklch(0.965 0 0);
+  --vp-code-tab-active-bar-color: var(--foreground);
+
+  /* Custom blocks -> shadcn Alert neutral tones */
+  --vp-custom-block-tip-border: var(--border);
+  --vp-custom-block-tip-bg: var(--muted);
+  --vp-custom-block-tip-text: var(--foreground);
+  --vp-custom-block-info-border: var(--border);
+  --vp-custom-block-info-bg: var(--muted);
+  --vp-custom-block-info-text: var(--foreground);
+  --vp-custom-block-warning-border: oklch(0.82 0.11 85);
+  --vp-custom-block-warning-bg: oklch(0.98 0.02 85);
+  --vp-custom-block-danger-border: oklch(0.75 0.14 25);
+  --vp-custom-block-danger-bg: oklch(0.98 0.02 25);
+
+  /* Buttons */
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: var(--primary-foreground);
+  --vp-button-brand-bg: var(--primary);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: var(--primary-foreground);
+  --vp-button-brand-hover-bg: oklch(0.30 0 0);
+  --vp-button-brand-active-bg: oklch(0.35 0 0);
+
+  --vp-button-alt-border: var(--border);
+  --vp-button-alt-text: var(--foreground);
+  --vp-button-alt-bg: var(--background);
+  --vp-button-alt-hover-border: var(--border);
+  --vp-button-alt-hover-text: var(--foreground);
+  --vp-button-alt-hover-bg: var(--accent);
+
+  --se-grid-line: oklch(0.922 0 0 / 65%);
 }
 
 .dark {
-  --vp-c-brand-1: #38bdf8;
-  --vp-c-brand-2: #0ea5e9;
-  --vp-c-brand-3: #7dd3fc;
-  --vp-c-brand-soft: rgba(56, 189, 248, 0.14);
+  color-scheme: dark;
 
-  --vp-home-hero-name-background: linear-gradient(120deg, #f8fafc 10%, #7dd3fc 60%, #38bdf8 100%);
-  --vp-home-hero-image-background-image: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.30), rgba(14, 165, 233, 0.12) 52%, transparent 74%);
+  /* Core shadcn/ui tokens (Dark) */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.175 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.185 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.235 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.68 0 0);
+  --accent: oklch(0.24 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.145 0 0);
+
+  --vp-c-text-3: oklch(0.52 0 0);
+
+  --vp-c-brand-1: var(--primary);
+  --vp-c-brand-2: oklch(0.88 0 0);
+  --vp-c-brand-3: var(--primary);
+  --vp-c-brand-soft: oklch(1 0 0 / 7%);
+
+  --vp-nav-bg-color: color-mix(in oklab, var(--background) 80%, transparent);
+  --vp-sidebar-bg-color: var(--background);
+  --vp-code-block-bg: oklch(0.175 0 0);
+  --vp-code-bg: oklch(1 0 0 / 8%);
+  --vp-code-color: var(--foreground);
+  --vp-code-tab-bg: oklch(0.165 0 0);
+  --vp-code-tab-active-bar-color: var(--foreground);
+
+  --vp-custom-block-warning-border: oklch(0.55 0.12 85 / 50%);
+  --vp-custom-block-warning-bg: oklch(0.24 0.04 85 / 35%);
+  --vp-custom-block-danger-border: oklch(0.55 0.16 25 / 50%);
+  --vp-custom-block-danger-bg: oklch(0.24 0.05 25 / 35%);
+
+  --vp-button-brand-hover-bg: oklch(0.88 0 0);
+  --vp-button-brand-active-bg: oklch(0.82 0 0);
+
+  --se-grid-line: oklch(1 0 0 / 6%);
 }
 
-.VPHero .image-src {
-  filter: drop-shadow(0 18px 36px rgba(2, 6, 23, 0.35));
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Home sections */
+/* ==========================================================================
+   Navbar (shadcn blurred header + Command search trigger)
+   ========================================================================== */
+
+.VPNavBar {
+  border-bottom: 1px solid var(--border) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--vp-nav-bg-color) !important;
+}
+
+.VPNavBar .content-body {
+  background-color: transparent !important;
+}
+
+.VPNavBar .divider-line {
+  display: none;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  border-bottom: none !important;
+}
+
+.VPNavBarTitle .logo {
+  height: 24px;
+  border-radius: 6px;
+}
+
+.VPNavBarMenuLink {
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: var(--muted-foreground) !important;
+  transition: color 0.15s ease;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: var(--foreground) !important;
+}
+
+.VPNavBarMenuGroup .button {
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: var(--muted-foreground) !important;
+}
+
+.VPNavBarMenuGroup .button:hover {
+  color: var(--foreground) !important;
+}
+
+/* Command-style Search Button */
+.DocSearch-Button {
+  height: 34px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--input) !important;
+  background-color: var(--muted) !important;
+  padding: 0 10px 0 12px !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.DocSearch-Button:hover {
+  border-color: var(--ring) !important;
+  background-color: var(--accent) !important;
+}
+
+.DocSearch-Button .DocSearch-Button-Placeholder {
+  font-size: 0.82rem !important;
+  font-weight: 400 !important;
+  color: var(--muted-foreground) !important;
+}
+
+.DocSearch-Button .DocSearch-Button-Keys {
+  gap: 2px;
+}
+
+.DocSearch-Button .DocSearch-Button-Key {
+  border-radius: 5px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--background) !important;
+  color: var(--muted-foreground) !important;
+  font-size: 0.7rem !important;
+  padding: 0 5px !important;
+  height: 20px !important;
+  line-height: 18px !important;
+}
+
+/* Dropdown popovers (shadcn Popover style) */
+.VPMenu {
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--popover) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.25) !important;
+  padding: 6px !important;
+}
+
+.VPMenuLink .link {
+  border-radius: 6px !important;
+  font-size: 0.84rem !important;
+  padding: 6px 10px !important;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.VPMenuLink .link:hover {
+  background-color: var(--accent) !important;
+  color: var(--foreground) !important;
+}
+
+/* ==========================================================================
+   Local Search Modal (shadcn CommandDialog style)
+   ========================================================================== */
+
+.VPLocalSearchBox .shell {
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--popover) !important;
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.45) !important;
+}
+
+.VPLocalSearchBox .search-bar {
+  border-radius: 8px !important;
+  border: 1px solid var(--input) !important;
+  background-color: var(--background) !important;
+}
+
+.VPLocalSearchBox .search-bar:focus-within {
+  border-color: var(--ring) !important;
+}
+
+.VPLocalSearchBox .result {
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+}
+
+.VPLocalSearchBox .result.selected {
+  background-color: var(--accent) !important;
+  border-color: var(--border) !important;
+}
+
+.VPLocalSearchBox .result mark {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+/* ==========================================================================
+   Sidebar & Right Outline (ui.shadcn.com/docs style)
+   ========================================================================== */
+
+.VPSidebar {
+  border-right: 1px solid var(--border) !important;
+  background-color: var(--sidebar) !important;
+}
+
+.VPSidebarItem.level-0 > .item > .text {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  color: var(--foreground) !important;
+}
+
+.VPSidebarItem.level-1 .link {
+  border-radius: 6px;
+  padding: 5px 10px !important;
+  margin: 1px 0;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.VPSidebarItem.level-1 .link .text {
+  padding: 0 !important;
+  font-size: 0.855rem !important;
+  font-weight: 450 !important;
+  color: var(--muted-foreground);
+}
+
+.VPSidebarItem.level-1 .link:hover {
+  background-color: var(--accent);
+}
+
+.VPSidebarItem.level-1 .link:hover .text {
+  color: var(--foreground);
+}
+
+.VPSidebarItem.level-1.is-active > .item > .link {
+  background-color: var(--accent);
+}
+
+.VPSidebarItem.level-1.is-active > .item > .link > .text {
+  color: var(--foreground) !important;
+  font-weight: 600 !important;
+}
+
+.VPDocAsideOutline .outline-title {
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: var(--foreground) !important;
+}
+
+.VPDocAsideOutline .outline-marker {
+  background-color: var(--foreground) !important;
+  width: 2px !important;
+}
+
+.VPDocAsideOutline .outline-link {
+  font-size: 0.82rem !important;
+  color: var(--muted-foreground) !important;
+}
+
+.VPDocAsideOutline .outline-link:hover,
+.VPDocAsideOutline .outline-link.active {
+  color: var(--foreground) !important;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Docs Prose (.vp-doc — shadcn typography, tables, code blocks, alerts)
+   ========================================================================== */
+
+.vp-doc h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.vp-doc h2 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.vp-doc h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.72;
+}
+
+.vp-doc a {
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border);
+  transition: text-decoration-color 0.15s ease;
+}
+
+.vp-doc a:hover {
+  color: var(--foreground);
+  text-decoration-color: var(--foreground);
+}
+
+.vp-doc :not(pre) > code {
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 0.85em;
+  font-weight: 500;
+  background-color: var(--vp-code-bg);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.vp-doc div[class*='language-'] {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--vp-code-block-bg);
+}
+
+.vp-doc div[class*='language-'] button.copy {
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.vp-doc tr {
+  background-color: transparent !important;
+  border-top: none !important;
+}
+
+.vp-doc thead th {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 14px;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.vp-doc tbody td {
+  padding: 11px 14px;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.vp-doc tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.vp-doc tbody tr:hover td {
+  background-color: color-mix(in oklab, var(--muted) 55%, transparent);
+}
+
+.vp-doc .custom-block {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+}
+
+.vp-doc video {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin: 1rem 0;
+}
+
+.vp-doc img[src$='.svg'] {
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+}
+
+/* Prev / Next Doc Footer Cards */
+.VPDocFooter .pager-link {
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--card) !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: var(--ring) !important;
+  background-color: var(--accent) !important;
+}
+
+.VPDocFooter .pager-link .title {
+  color: var(--foreground) !important;
+  font-weight: 600 !important;
+}
+
+/* Global Footer */
+.VPFooter {
+  border-top: 1px solid var(--border) !important;
+  background-color: var(--background) !important;
+  padding: 28px 24px !important;
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  font-size: 0.82rem !important;
+  color: var(--muted-foreground) !important;
+}
+
+/* ==========================================================================
+   Synced Project Overview Banner (.se-project-banner)
+   ========================================================================== */
+
+.se-project-banner {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+  background: var(--card);
+  margin: 0 0 1.5rem;
+}
+
+.se-project-banner-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.95rem;
+}
+
+/* ==========================================================================
+   shadcn/ui Homepage Components (HomeShowcase.vue)
+   ========================================================================== */
+
+.VPHome {
+  padding-bottom: 0 !important;
+}
+
+.se-home {
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Subtle architectural grid hero */
+.se-hero-wrap {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  background-image:
+    linear-gradient(to right, var(--se-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--se-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: top center;
+}
+
+.se-hero-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 70% at 50% 40%,
+    transparent 20%,
+    var(--background) 85%
+  );
+  pointer-events: none;
+}
+
+.se-hero {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 4.5rem 24px 4.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+@media (max-width: 900px) {
+  .se-hero {
+    grid-template-columns: 1fr;
+    padding: 3rem 20px 3rem;
+    gap: 2.25rem;
+    text-align: center;
+  }
+}
+
+.se-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-bottom: 1.35rem;
+}
+
+.se-hero-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+.se-hero-title {
+  margin: 0;
+  font-size: clamp(2.15rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  color: var(--foreground);
+}
+
+.se-hero-subtitle {
+  margin: 1.15rem 0 0;
+  max-width: 580px;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 900px) {
+  .se-hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.se-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.85rem;
+}
+
+@media (max-width: 900px) {
+  .se-hero-actions {
+    justify-content: center;
+  }
+}
+
+.se-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+  font-family: var(--vp-font-family-mono);
+}
+
+@media (max-width: 900px) {
+  .se-hero-meta {
+    justify-content: center;
+  }
+}
+
+.se-hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.se-logo-stage {
+  position: relative;
+  width: 288px;
+  height: 288px;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 86%, transparent);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 900px) {
+  .se-logo-stage {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+.se-logo-stage img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.32));
+  transition: transform 0.28s ease;
+}
+
+.se-logo-stage:hover img {
+  transform: translateY(-3px) scale(1.02);
+}
+
+/* Shared shadcn Button Primitives */
+.se-btn-primary,
+.se-btn-secondary,
+.se-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  height: 36px;
+  padding: 0 0.95rem;
+  border-radius: 8px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.se-btn-lg {
+  height: 40px;
+  padding: 0 1.15rem;
+  font-size: 0.88rem;
+}
+
+.se-btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground) !important;
+  border: 1px solid transparent;
+}
+
+.se-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.se-btn-secondary {
+  background-color: var(--background);
+  color: var(--foreground) !important;
+  border: 1px solid var(--border);
+}
+
+.se-btn-secondary:hover {
+  background-color: var(--accent);
+  border-color: var(--ring);
+}
+
+.se-btn-ghost {
+  background-color: transparent;
+  color: var(--muted-foreground) !important;
+  border: 1px solid transparent;
+}
+
+.se-btn-ghost:hover {
+  background-color: var(--accent);
+  color: var(--foreground) !important;
+}
+
+/* Home Sections */
 .se-section {
-  max-width: 1152px;
-  margin: 3.5rem auto 0;
-  padding: 0 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 4rem 24px 0;
 }
 
 .se-section-header {
-  text-align: center;
-  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 1.75rem;
 }
 
 .se-eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  font-family: var(--vp-font-family-mono);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  background: var(--muted);
+  padding: 0.18rem 0.6rem;
+  border-radius: 6px;
   margin-bottom: 0.75rem;
 }
 
@@ -54,25 +810,25 @@
   margin: 0;
   border: 0;
   padding: 0;
-  font-size: 1.85rem;
+  font-size: 1.7rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--vp-c-text-1);
+  letter-spacing: -0.03em;
+  color: var(--foreground);
 }
 
 .se-section-header p {
-  margin: 0.65rem auto 0;
+  margin: 0.45rem 0 0;
   max-width: 680px;
-  color: var(--vp-c-text-2);
-  font-size: 1rem;
-  line-height: 1.65;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  line-height: 1.6;
 }
 
-/* Project showcase grid */
+/* Project Showcase Cards (shadcn Card) */
 .se-project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 @media (max-width: 960px) {
@@ -84,28 +840,24 @@
 .se-project-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 16px;
-  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
   overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .se-project-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--vp-c-brand-1);
-  box-shadow: 0 12px 32px -12px rgba(79, 70, 229, 0.22);
+  border-color: var(--ring);
+  box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.28);
 }
 
 .se-project-media {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: var(--vp-c-bg-alt);
-  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .se-project-media img {
@@ -114,109 +866,91 @@
   object-fit: cover;
   object-position: top center;
   margin: 0;
+  transition: transform 0.3s ease;
+}
+
+.se-project-card:hover .se-project-media img {
+  transform: scale(1.015);
 }
 
 .se-project-body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 1.35rem 1.4rem 1.4rem;
+  padding: 1.25rem 1.3rem 1.3rem;
 }
 
 .se-project-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.65rem;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
 }
 
 .se-project-title,
 .vp-doc .se-project-title {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.3;
-  color: var(--vp-c-text-1);
+  color: var(--foreground);
 }
 
 .se-project-role {
   font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.2rem 0.6rem;
+  font-weight: 500;
+  padding: 0.16rem 0.55rem;
   border-radius: 999px;
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
   white-space: nowrap;
 }
 
 .se-project-desc {
   margin: 0 0 1rem;
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   line-height: 1.6;
-  color: var(--vp-c-text-2);
+  color: var(--muted-foreground);
 }
 
 .se-project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 1.25rem;
+  gap: 0.35rem;
+  margin: 0 0 1.2rem;
 }
 
 .se-tag {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-family: var(--vp-font-family-mono);
-  padding: 0.16rem 0.5rem;
+  padding: 0.14rem 0.48rem;
   border-radius: 6px;
-  background: var(--vp-c-bg);
-  border: 1px solid var(--vp-c-divider);
-  color: var(--vp-c-text-2);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
 }
 
 .se-project-actions {
   margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
 }
 
-.se-btn-primary,
-.se-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 0.44rem 0.78rem;
-  border-radius: 9px;
-  text-decoration: none !important;
-  white-space: nowrap;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+.se-project-actions .se-btn-primary,
+.se-project-actions .se-btn-secondary {
+  height: 32px;
+  padding: 0 0.75rem;
+  font-size: 0.8rem;
+  border-radius: 7px;
 }
 
-.se-btn-primary {
-  background: var(--vp-c-brand-1);
-  color: #ffffff !important;
-}
-
-.se-btn-primary:hover {
-  background: var(--vp-c-brand-2);
-}
-
-.se-btn-secondary {
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1) !important;
-  border: 1px solid var(--vp-c-divider);
-}
-
-.se-btn-secondary:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1) !important;
-}
-
-/* Stack architecture strip */
+/* 3-Layer Stack Strip */
 .se-stack-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -230,64 +964,99 @@
 }
 
 .se-stack-item {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  padding: 1.25rem 1.35rem;
-  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.3rem 1.35rem;
+  background: var(--card);
 }
 
 .se-stack-step {
-  font-size: 0.74rem;
-  font-weight: 700;
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
   font-family: var(--vp-font-family-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--vp-c-brand-1);
-  margin-bottom: 0.35rem;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.14rem 0.5rem;
+  margin-bottom: 0.7rem;
 }
 
 .se-stack-item h3,
 .vp-doc .se-stack-item h3 {
   margin: 0 0 0.45rem;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
 }
 
 .se-stack-item p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: var(--muted-foreground);
 }
 
-/* Synced project banner */
-.se-project-banner {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  padding: 1.25rem 1.5rem;
-  background: var(--vp-c-bg-soft);
-  margin: 0 0 1.75rem;
-}
-
-.se-project-banner-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.9rem;
-}
-
-/* Make embedded videos & SVGs crisp inside docs */
-.vp-doc video {
-  width: 100%;
+/* At-a-Glance shadcn Data Table */
+.se-table-wrap {
+  border: 1px solid var(--border);
   border-radius: 12px;
-  border: 1px solid var(--vp-c-divider);
-  margin: 1rem 0;
+  overflow-x: auto;
+  background: var(--card);
 }
 
-.vp-doc img[src$=".svg"] {
-  border-radius: 10px;
-  background: #ffffff;
-  padding: 0.5rem;
-  border: 1px solid var(--vp-c-divider);
+.se-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.se-table th {
+  text-align: left;
+  padding: 11px 16px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.se-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  vertical-align: middle;
+}
+
+.se-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.se-table tbody tr:hover td {
+  background: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+.se-table-muted {
+  color: var(--muted-foreground) !important;
+}
+
+.se-table-mono {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.8rem;
+}
+
+.se-table-link {
+  color: var(--foreground);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border);
+}
+
+.se-table-link:hover {
+  text-decoration-color: var(--foreground);
 }

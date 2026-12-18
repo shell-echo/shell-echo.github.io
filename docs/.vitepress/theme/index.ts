@@ -1,3 +1,4 @@
+import '@fontsource-variable/inter'
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import HomeShowcase from './HomeShowcase.vue'
