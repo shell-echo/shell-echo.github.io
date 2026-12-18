@@ -1,0 +1,17 @@
+{
+  "name": "shell-echo.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified documentation portal and project showcase for shell-echo (Sandbox, Veronica, Browser Client)",
+  "scripts": {
+    "sync": "node scripts/sync-docs.mjs",
+    "sync:remote": "node scripts/sync-docs.mjs --remote",
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}
