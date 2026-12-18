@@ -1,136 +1,66 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { defineConfig, type DefaultTheme } from 'vitepress'
 
-function sandboxSidebar(prefix: '' | '/zh'): DefaultTheme.SidebarItem[] {
-  const zh = prefix === '/zh'
-  const p = `${prefix}/sandbox`
-  return [
-    {
-      text: zh ? '概览与入门' : 'Getting Started',
-      items: [
-        { text: zh ? '文档总览' : 'Overview', link: `${p}/` },
-        { text: zh ? '5 分钟快速开始' : '5-Minute Quickstart', link: `${p}/quickstart` },
-        { text: zh ? '系统架构' : 'Architecture', link: `${p}/architecture` },
-        { text: zh ? '基准测试' : 'Benchmarks', link: `${p}/benchmarks` },
-      ],
-    },
-    {
-      text: zh ? '核心能力与存储' : 'Capabilities & Storage',
-      items: [
-        { text: zh ? '可组合能力层' : 'Composable Capabilities', link: `${p}/composable-capabilities` },
-        { text: zh ? '能力插件标准' : 'Capability Plugin Standard', link: `${p}/capability-plugin-standard` },
-        { text: zh ? '实时视频流与录制' : 'Streaming & Recording', link: `${p}/streaming-and-recording` },
-        { text: zh ? '工作区存储' : 'Workspace Storage', link: `${p}/workspace-storage` },
-      ],
-    },
-    {
-      text: zh ? '部署与运行时' : 'Deployment & Runtimes',
-      items: [
-        { text: zh ? '部署概览' : 'Deployment Overview', link: `${p}/deployment` },
-        { text: 'Docker', link: `${p}/docker` },
-        { text: 'Kubernetes', link: `${p}/kubernetes` },
-        { text: zh ? 'Apple Container (macOS)' : 'Apple Container (macOS)', link: `${p}/apple-container` },
-      ],
-    },
-    {
-      text: zh ? '安全、运维与集成' : 'Security, Ops & Integrations',
-      items: [
-        { text: zh ? '安全模型' : 'Security', link: `${p}/security` },
-        { text: zh ? '角色与进程' : 'Roles & Processes', link: `${p}/roles-and-processes` },
-        { text: zh ? '运维手册' : 'Operations', link: `${p}/operations` },
-        { text: zh ? '开发指南' : 'Development', link: `${p}/development` },
-        { text: zh ? 'DeerFlow 集成' : 'DeerFlow Integration', link: `${p}/deerflow-integration` },
-        { text: zh ? '外部平台集成规范' : 'Provider Integration Profile', link: `${p}/platform-integration-profile` },
-      ],
-    },
-    {
-      text: zh ? '源码与契约' : 'Repository & Contracts',
-      items: [
-        { text: 'GitHub Repository', link: 'https://github.com/shell-echo/sandbox' },
-        { text: zh ? '架构决策记录 (ADR)' : 'Architecture Decisions (ADR)', link: 'https://github.com/shell-echo/sandbox/tree/main/docs/adr' },
-        { text: zh ? '交互式工作台示例' : 'Interactive Workbench Demos', link: 'https://github.com/shell-echo/sandbox/blob/main/examples/demo/README.md' },
-      ],
-    },
-  ]
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const GENERATED_DIR = path.join(__dirname, 'generated')
+
+interface SyncPageMeta {
+  project: string
+  repo: string
+  branch: string
+  repoRel: string
+  editUrl: string
+  blobUrl: string
+  sha: string
+  shortSha: string
+  date: string
 }
 
-function veronicaSidebar(prefix: '' | '/zh'): DefaultTheme.SidebarItem[] {
-  const zh = prefix === '/zh'
-  const p = `${prefix}/veronica`
-  return [
-    {
-      text: zh ? '概览与入门' : 'Getting Started',
-      items: [
-        { text: zh ? '文档总览' : 'Overview', link: `${p}/` },
-        { text: zh ? '快速入门' : 'Quickstart', link: `${p}/quickstart` },
-        { text: zh ? '实机演示与示例' : 'Live Demos & Examples', link: `${p}/examples` },
-        { text: zh ? '架构设计' : 'Architecture', link: `${p}/architecture` },
-      ],
-    },
-    {
-      text: zh ? '部署与审计验证' : 'Operations & Verification',
-      items: [
-        { text: zh ? '部署与运维指南' : 'Deployment & Operations', link: `${p}/deployment` },
-        { text: zh ? '离线验证与审计' : 'Verification & Audit', link: `${p}/verification` },
-      ],
-    },
-    {
-      text: zh ? '规范与参考' : 'Reference',
-      items: [
-        { text: zh ? '项目术语表' : 'Terminology', link: `${p}/terminology` },
-        { text: zh ? '演进路线图' : 'Roadmap', link: `${p}/roadmap` },
-        { text: zh ? '参考标准与资料' : 'References', link: `${p}/references` },
-      ],
-    },
-    {
-      text: zh ? '源码仓库' : 'Repository',
-      items: [
-        { text: 'GitHub Repository', link: 'https://github.com/shell-echo/veronica' },
-        { text: zh ? '项目状态 (STATUS)' : 'Project Status', link: 'https://github.com/shell-echo/veronica/blob/main/STATUS.md' },
-        { text: zh ? '安全策略 (SECURITY)' : 'Security Policy', link: 'https://github.com/shell-echo/veronica/blob/main/SECURITY.md' },
-      ],
-    },
-  ]
+interface SyncMeta {
+  generatedAt: string
+  totalDocs: number
+  totalAssets: number
+  projects: Record<string, { repo: string; branch: string; shortSha: string; date: string; docCount: number }>
+  pages: Record<string, SyncPageMeta>
 }
 
-function browserClientSidebar(prefix: '' | '/zh'): DefaultTheme.SidebarItem[] {
-  const zh = prefix === '/zh'
-  const p = `${prefix}/browser-client`
-  return [
-    {
-      text: zh ? '概览与开发' : 'Getting Started',
-      items: [
-        { text: zh ? '文档总览' : 'Overview', link: `${p}/` },
-        { text: zh ? '应用与实例管理' : 'Applications', link: `${p}/applications` },
-        { text: zh ? '开发指南' : 'Development', link: `${p}/development` },
-        { text: zh ? '界面预览画廊' : 'Screenshot Gallery', link: `${p}/previews` },
-      ],
-    },
-    {
-      text: zh ? '扩展通信与 Browser Agent' : 'Extension & Browser Agent',
-      items: [
-        { text: zh ? '扩展通信协议与 SDK' : 'Extension Communication', link: `${p}/extension-communication` },
-        { text: zh ? 'Browser Agent 能力层' : 'Browser Agent Capability', link: `${p}/browser-agent` },
-        { text: zh ? 'Browser Agent 实机演示' : 'Browser Agent Demo', link: `${p}/demo` },
-      ],
-    },
-    {
-      text: zh ? '演进、测试与交付' : 'Lifecycle & Delivery',
-      items: [
-        { text: zh ? '框架刷新 (Reinit)' : 'Framework Refresh (Reinit)', link: `${p}/reinit` },
-        { text: zh ? '下游升级指南' : 'Downstream Upgrades', link: `${p}/upgrading` },
-        { text: zh ? '测试与 CI' : 'Testing & CI', link: `${p}/testing` },
-        { text: zh ? '部署与交付' : 'Deployment & Delivery', link: `${p}/deployment` },
-        { text: zh ? '依赖安全' : 'Dependency Security', link: `${p}/security` },
-      ],
-    },
-    {
-      text: zh ? '源码仓库' : 'Repository',
-      items: [
-        { text: 'GitHub Repository', link: 'https://github.com/shell-echo/browser-client-monorepo' },
-        { text: 'CHANGELOG', link: 'https://github.com/shell-echo/browser-client-monorepo/blob/main/CHANGELOG.md' },
-      ],
-    },
-  ]
+interface GeneratedSidebars {
+  en: Record<string, DefaultTheme.SidebarItem[]>
+  zh: Record<string, DefaultTheme.SidebarItem[]>
+}
+
+function readJsonOrFallback<T>(filename: string, fallback: T): T {
+  const full = path.join(GENERATED_DIR, filename)
+  if (!fs.existsSync(full)) return fallback
+  try {
+    return JSON.parse(fs.readFileSync(full, 'utf8')) as T
+  } catch {
+    return fallback
+  }
+}
+
+const sidebars = readJsonOrFallback<GeneratedSidebars>('sidebars.json', { en: {}, zh: {} })
+const syncMeta = readJsonOrFallback<SyncMeta>('sync-meta.json', {
+  generatedAt: '',
+  totalDocs: 0,
+  totalAssets: 0,
+  projects: {},
+  pages: {},
+})
+
+function resolveEditUrl({
+  filePath,
+  frontmatter,
+}: {
+  filePath: string
+  frontmatter?: Record<string, unknown>
+}): string {
+  if (typeof frontmatter?.editUrl === 'string' && frontmatter.editUrl) {
+    return frontmatter.editUrl
+  }
+  return `https://github.com/shell-echo/shell-echo.github.io/edit/main/docs/${filePath}`
 }
 
 export default defineConfig({
@@ -193,10 +123,10 @@ export default defineConfig({
             ],
           },
         ],
-        sidebar: {
-          '/sandbox/': sandboxSidebar(''),
-          '/veronica/': veronicaSidebar(''),
-          '/browser-client/': browserClientSidebar(''),
+        sidebar: sidebars.en,
+        editLink: {
+          pattern: resolveEditUrl,
+          text: 'Edit this page on GitHub',
         },
         outline: {
           level: [2, 3],
@@ -228,10 +158,10 @@ export default defineConfig({
             ],
           },
         ],
-        sidebar: {
-          '/zh/sandbox/': sandboxSidebar('/zh'),
-          '/zh/veronica/': veronicaSidebar('/zh'),
-          '/zh/browser-client/': browserClientSidebar('/zh'),
+        sidebar: sidebars.zh,
+        editLink: {
+          pattern: resolveEditUrl,
+          text: '在 GitHub 上编辑此页',
         },
         outline: {
           level: [2, 3],

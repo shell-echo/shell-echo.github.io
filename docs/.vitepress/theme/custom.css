@@ -537,6 +537,26 @@ body {
   margin: 0 0 1.5rem;
 }
 
+.se-sync-meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  font-size: 0.76rem;
+  color: var(--muted-foreground);
+  font-family: var(--vp-font-family-mono);
+}
+
+.se-sync-meta a {
+  text-decoration: none;
+}
+
+.se-sync-meta code {
+  font-size: 0.75rem !important;
+  padding: 1px 6px !important;
+}
+
 .se-project-banner-links {
   display: flex;
   flex-wrap: wrap;

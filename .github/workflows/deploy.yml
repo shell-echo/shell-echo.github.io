@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Daily sync at 02:00 UTC to pull upstream documentation updates
-    - cron: '0 2 * * *'
+    # Check upstream repositories every 2 hours; rebuild only when commits changed
+    - cron: '0 */2 * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [sync-docs]
@@ -20,7 +20,59 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      should_build: ${{ steps.detect.outputs.should_build }}
+    steps:
+      - name: Detect upstream documentation updates
+        id: detect
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "Event is ${{ github.event_name }} — forcing rebuild."
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          node - << 'EOF'
+          import { execFileSync } from 'node:child_process'
+          import fs from 'node:fs'
+
+          const repos = [
+            { id: 'sandbox', url: 'https://github.com/shell-echo/sandbox.git', branch: 'main' },
+            { id: 'veronica', url: 'https://github.com/shell-echo/veronica.git', branch: 'main' },
+            { id: 'browser-client', url: 'https://github.com/shell-echo/browser-client-monorepo.git', branch: 'main' },
+          ]
+
+          let deployed = {}
+          try {
+            const res = await fetch('https://shell-echo.github.io/sync-meta.json')
+            if (res.ok) {
+              const json = await res.json()
+              deployed = json.projects || {}
+            }
+          } catch (err) {
+            console.log('Could not fetch live sync-meta.json, rebuilding:', err.message)
+          }
+
+          let changed = false
+          for (const r of repos) {
+            const out = execFileSync('git', ['ls-remote', r.url, `refs/heads/${r.branch}`], { encoding: 'utf8' }).trim()
+            const latestSha = out.split(/\s+/)[0] || ''
+            const liveSha = deployed[r.id]?.sha || ''
+            console.log(`${r.id}: live=${liveSha.slice(0, 8) || 'none'} latest=${latestSha.slice(0, 8) || 'none'}`)
+            if (!latestSha || latestSha !== liveSha) {
+              changed = true
+            }
+          }
+
+          console.log(`Upstream changed: ${changed}`)
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `should_build=${changed}\n`)
+          EOF
+
   build:
+    needs: check
+    if: needs.check.outputs.should_build == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import syncMeta from '../generated/sync-meta.json'
+
+const totalDocs = syncMeta.totalDocs || 78
 
 const props = defineProps<{
   lang: 'en' | 'zh'
@@ -40,7 +43,7 @@ const content = computed(() => {
         { label: 'Browser Client', link: '/zh/browser-client/' },
       ],
       githubLabel: 'GitHub ↗',
-      metaItems: ['3 个开源仓库', '78 篇中英文档', 'MIT 协议', '每日自动同步'],
+      metaItems: ['3 个开源仓库', `${totalDocs} 篇中英文档`, 'MIT 协议', '上游变动自动同步'],
       projectsEyebrow: 'Projects',
       projectsTitle: '三套核心系统',
       projectsSubtitle: '每个项目均可独立部署运行，也可按契约边界自由组合为完整的端到端 Agent 平台。',
@@ -141,7 +144,7 @@ const content = computed(() => {
       { label: 'Browser Client', link: '/browser-client/' },
     ],
     githubLabel: 'GitHub ↗',
-    metaItems: ['3 Repositories', '78 Bilingual Docs', 'MIT License', 'Auto-Synced Daily'],
+    metaItems: ['3 Repositories', `${totalDocs} Bilingual Docs`, 'MIT License', 'Auto-Synced with Upstream'],
     projectsEyebrow: 'Projects',
     projectsTitle: 'Three Focused Systems',
     projectsSubtitle:

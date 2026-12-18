@@ -8,11 +8,28 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
 const DOCS_DIR = path.join(ROOT, 'docs')
 const PUBLIC_ASSETS_DIR = path.join(DOCS_DIR, 'public', 'assets')
+const GENERATED_DIR = path.join(DOCS_DIR, '.vitepress', 'generated')
 const CACHE_DIR = path.join(ROOT, '.cache', 'repos')
 
 const args = new Set(process.argv.slice(2))
 const FORCE_REMOTE = args.has('--remote') || process.env.SYNC_REMOTE === '1'
 const FORCE_LOCAL = args.has('--local')
+
+const ASSET_EXTENSIONS = new Set([
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.gif',
+  '.webp',
+  '.svg',
+  '.avif',
+  '.ico',
+  '.mp4',
+  '.webm',
+  '.pdf',
+])
+
+const SKIPPED_DOC_DIRS = new Set(['adr', 'audits', 'qualification'])
 
 const PROJECTS = [
   {
@@ -21,8 +38,6 @@ const PROJECTS = [
     branch: 'main',
     localDir: path.resolve(ROOT, '../sandbox'),
     layout: 'suffix',
-    assetDirs: ['docs/assets'],
-    assetFiles: [],
     banner: {
       en: {
         tagline:
@@ -41,6 +56,66 @@ const PROJECTS = [
         architecture: '/zh/sandbox/architecture',
       },
     },
+    sidebarGroups: [
+      {
+        title: { en: 'Getting Started', zh: '概览与入门' },
+        items: [
+          { slug: 'index', en: 'Overview', zh: '文档总览' },
+          { slug: 'quickstart', en: '5-Minute Quickstart', zh: '5 分钟快速开始' },
+          { slug: 'architecture', en: 'Architecture', zh: '系统架构' },
+          { slug: 'benchmarks', en: 'Benchmarks', zh: '基准测试' },
+        ],
+      },
+      {
+        title: { en: 'Capabilities & Storage', zh: '核心能力与存储' },
+        items: [
+          { slug: 'composable-capabilities', en: 'Composable Capabilities', zh: '可组合能力层' },
+          { slug: 'capability-plugin-standard', en: 'Capability Plugin Standard', zh: '能力插件标准' },
+          { slug: 'streaming-and-recording', en: 'Streaming & Recording', zh: '实时视频流与录制' },
+          { slug: 'workspace-storage', en: 'Workspace Storage', zh: '工作区存储' },
+        ],
+      },
+      {
+        title: { en: 'Deployment & Runtimes', zh: '部署与运行时' },
+        items: [
+          { slug: 'deployment', en: 'Deployment Overview', zh: '部署概览' },
+          { slug: 'docker', en: 'Docker', zh: 'Docker' },
+          { slug: 'kubernetes', en: 'Kubernetes', zh: 'Kubernetes' },
+          { slug: 'apple-container', en: 'Apple Container (macOS)', zh: 'Apple Container (macOS)' },
+        ],
+      },
+      {
+        title: { en: 'Security, Ops & Integrations', zh: '安全、运维与集成' },
+        items: [
+          { slug: 'security', en: 'Security', zh: '安全模型' },
+          { slug: 'roles-and-processes', en: 'Roles & Processes', zh: '角色与进程' },
+          { slug: 'operations', en: 'Operations', zh: '运维手册' },
+          { slug: 'development', en: 'Development', zh: '开发指南' },
+          { slug: 'deerflow-integration', en: 'DeerFlow Integration', zh: 'DeerFlow 集成' },
+          {
+            slug: 'platform-integration-profile',
+            en: 'Provider Integration Profile',
+            zh: '外部平台集成规范',
+          },
+        ],
+      },
+    ],
+    repoLinks: {
+      title: { en: 'Repository & Contracts', zh: '源码与契约' },
+      items: [
+        { en: 'GitHub Repository', zh: 'GitHub Repository', link: 'https://github.com/shell-echo/sandbox' },
+        {
+          en: 'Architecture Decisions (ADR)',
+          zh: '架构决策记录 (ADR)',
+          link: 'https://github.com/shell-echo/sandbox/tree/main/docs/adr',
+        },
+        {
+          en: 'Interactive Workbench Demos',
+          zh: '交互式工作台示例',
+          link: 'https://github.com/shell-echo/sandbox/blob/main/examples/demo/README.md',
+        },
+      ],
+    },
   },
   {
     id: 'veronica',
@@ -48,8 +123,6 @@ const PROJECTS = [
     branch: 'main',
     localDir: path.resolve(ROOT, '../veronica'),
     layout: 'suffix',
-    assetDirs: ['docs/assets'],
-    assetFiles: [],
     banner: {
       en: {
         tagline:
@@ -68,6 +141,48 @@ const PROJECTS = [
         architecture: '/zh/veronica/architecture',
       },
     },
+    sidebarGroups: [
+      {
+        title: { en: 'Getting Started', zh: '概览与入门' },
+        items: [
+          { slug: 'index', en: 'Overview', zh: '文档总览' },
+          { slug: 'quickstart', en: 'Quickstart', zh: '快速入门' },
+          { slug: 'examples', en: 'Live Demos & Examples', zh: '实机演示与示例' },
+          { slug: 'architecture', en: 'Architecture', zh: '架构设计' },
+        ],
+      },
+      {
+        title: { en: 'Operations & Verification', zh: '部署与审计验证' },
+        items: [
+          { slug: 'deployment', en: 'Deployment & Operations', zh: '部署与运维指南' },
+          { slug: 'verification', en: 'Verification & Audit', zh: '离线验证与审计' },
+        ],
+      },
+      {
+        title: { en: 'Reference', zh: '规范与参考' },
+        items: [
+          { slug: 'terminology', en: 'Terminology', zh: '项目术语表' },
+          { slug: 'roadmap', en: 'Roadmap', zh: '演进路线图' },
+          { slug: 'references', en: 'References', zh: '参考标准与资料' },
+        ],
+      },
+    ],
+    repoLinks: {
+      title: { en: 'Repository', zh: '源码仓库' },
+      items: [
+        { en: 'GitHub Repository', zh: 'GitHub Repository', link: 'https://github.com/shell-echo/veronica' },
+        {
+          en: 'Project Status',
+          zh: '项目状态 (STATUS)',
+          link: 'https://github.com/shell-echo/veronica/blob/main/STATUS.md',
+        },
+        {
+          en: 'Security Policy',
+          zh: '安全策略 (SECURITY)',
+          link: 'https://github.com/shell-echo/veronica/blob/main/SECURITY.md',
+        },
+      ],
+    },
   },
   {
     id: 'browser-client',
@@ -75,8 +190,6 @@ const PROJECTS = [
     branch: 'main',
     localDir: path.resolve(ROOT, '../browser-client'),
     layout: 'subdir',
-    assetDirs: ['docs/images'],
-    assetFiles: ['docs/browser-agent-demo.mp4', 'docs/browser-agent-demo-poster.png'],
     banner: {
       en: {
         tagline:
@@ -95,6 +208,50 @@ const PROJECTS = [
         architecture: '/zh/browser-client/browser-agent',
       },
     },
+    sidebarGroups: [
+      {
+        title: { en: 'Getting Started', zh: '概览与开发' },
+        items: [
+          { slug: 'index', en: 'Overview', zh: '文档总览' },
+          { slug: 'applications', en: 'Applications', zh: '应用与实例管理' },
+          { slug: 'development', en: 'Development', zh: '开发指南' },
+          { slug: 'previews', en: 'Screenshot Gallery', zh: '界面预览画廊' },
+        ],
+      },
+      {
+        title: { en: 'Extension & Browser Agent', zh: '扩展通信与 Browser Agent' },
+        items: [
+          { slug: 'extension-communication', en: 'Extension Communication', zh: '扩展通信协议与 SDK' },
+          { slug: 'browser-agent', en: 'Browser Agent Capability', zh: 'Browser Agent 能力层' },
+          { slug: 'demo', en: 'Browser Agent Demo', zh: 'Browser Agent 实机演示' },
+        ],
+      },
+      {
+        title: { en: 'Lifecycle & Delivery', zh: '演进、测试与交付' },
+        items: [
+          { slug: 'reinit', en: 'Framework Refresh (Reinit)', zh: '框架刷新 (Reinit)' },
+          { slug: 'upgrading', en: 'Downstream Upgrades', zh: '下游升级指南' },
+          { slug: 'testing', en: 'Testing & CI', zh: '测试与 CI' },
+          { slug: 'deployment', en: 'Deployment & Delivery', zh: '部署与交付' },
+          { slug: 'security', en: 'Dependency Security', zh: '依赖安全' },
+        ],
+      },
+    ],
+    repoLinks: {
+      title: { en: 'Repository', zh: '源码仓库' },
+      items: [
+        {
+          en: 'GitHub Repository',
+          zh: 'GitHub Repository',
+          link: 'https://github.com/shell-echo/browser-client-monorepo',
+        },
+        {
+          en: 'CHANGELOG',
+          zh: 'CHANGELOG',
+          link: 'https://github.com/shell-echo/browser-client-monorepo/blob/main/CHANGELOG.md',
+        },
+      ],
+    },
   },
 ]
 
@@ -105,6 +262,18 @@ function ensureDir(dir) {
 function cleanDir(dir) {
   fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(dir, { recursive: true })
+}
+
+function readGitMeta(repoRoot) {
+  try {
+    const out = execFileSync('git', ['-C', repoRoot, 'log', '-1', '--format=%H|%h|%cs'], {
+      encoding: 'utf8',
+    }).trim()
+    const [sha, shortSha, date] = out.split('|')
+    return { sha: sha || '', shortSha: shortSha || '', date: date || '' }
+  } catch {
+    return { sha: '', shortSha: '', date: '' }
+  }
 }
 
 function resolveRepoCheckout(project) {
@@ -140,17 +309,20 @@ function resolveRepoCheckout(project) {
   return target
 }
 
-function collectFilesRecursive(dir, baseDir) {
+function collectMediaAssetsRecursive(dir, repoRoot) {
   const results = []
   if (!fs.existsSync(dir)) return results
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) {
-      results.push(...collectFilesRecursive(full, baseDir))
+      if (SKIPPED_DOC_DIRS.has(entry.name)) continue
+      results.push(...collectMediaAssetsRecursive(full, repoRoot))
     } else if (entry.isFile()) {
+      const ext = path.extname(entry.name).toLowerCase()
+      if (!ASSET_EXTENSIONS.has(ext)) continue
       results.push({
         full,
-        repoRel: path.relative(baseDir, full).split(path.sep).join('/'),
+        repoRel: path.relative(repoRoot, full).split(path.sep).join('/'),
       })
     }
   }
@@ -160,6 +332,21 @@ function collectFilesRecursive(dir, baseDir) {
 function normalizeSlug(fileBaseName) {
   const lower = fileBaseName.toLowerCase()
   return lower === 'readme' ? 'index' : lower
+}
+
+function extractH1Title(markdown, fallbackSlug) {
+  const m = markdown.match(/^#\s+(.+)$/m)
+  if (m) {
+    return m[1]
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/<[^>]+>/g, '')
+      .trim()
+  }
+  return fallbackSlug
+    .split('-')
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w))
+    .join(' ')
 }
 
 function discoverDocs(project, repoRoot) {
@@ -178,6 +365,7 @@ function discoverDocs(project, repoRoot) {
           slug,
           repoRel,
           sourceFull: path.join(docsRoot, item.name),
+          destRel: `zh/${project.id}/${slug}.md`,
           destFull: path.join(DOCS_DIR, 'zh', project.id, `${slug}.md`),
           siteUrl: slug === 'index' ? `/zh/${project.id}/` : `/zh/${project.id}/${slug}`,
         })
@@ -189,6 +377,7 @@ function discoverDocs(project, repoRoot) {
           slug,
           repoRel,
           sourceFull: path.join(docsRoot, item.name),
+          destRel: `${project.id}/${slug}.md`,
           destFull: path.join(DOCS_DIR, project.id, `${slug}.md`),
           siteUrl: slug === 'index' ? `/${project.id}/` : `/${project.id}/${slug}`,
         })
@@ -204,6 +393,7 @@ function discoverDocs(project, repoRoot) {
         slug,
         repoRel: `docs/${item.name}`,
         sourceFull: path.join(docsRoot, item.name),
+        destRel: `${project.id}/${slug}.md`,
         destFull: path.join(DOCS_DIR, project.id, `${slug}.md`),
         siteUrl: slug === 'index' ? `/${project.id}/` : `/${project.id}/${slug}`,
       })
@@ -219,6 +409,7 @@ function discoverDocs(project, repoRoot) {
           slug,
           repoRel: `docs/zh-CN/${item.name}`,
           sourceFull: path.join(zhDir, item.name),
+          destRel: `zh/${project.id}/${slug}.md`,
           destFull: path.join(DOCS_DIR, 'zh', project.id, `${slug}.md`),
           siteUrl: slug === 'index' ? `/zh/${project.id}/` : `/zh/${project.id}/${slug}`,
         })
@@ -234,25 +425,13 @@ function copyAssets(project, repoRoot) {
   const destBase = path.join(PUBLIC_ASSETS_DIR, project.id)
   cleanDir(destBase)
 
-  for (const relDir of project.assetDirs) {
-    const srcDir = path.join(repoRoot, relDir)
-    for (const f of collectFilesRecursive(srcDir, repoRoot)) {
-      const relUnderDocs = f.repoRel.replace(/^docs\//, '')
-      const destFull = path.join(destBase, relUnderDocs)
-      ensureDir(path.dirname(destFull))
-      fs.copyFileSync(f.full, destFull)
-      assetMap.set(f.repoRel, `/assets/${project.id}/${relUnderDocs}`)
-    }
-  }
-
-  for (const relFile of project.assetFiles) {
-    const srcFull = path.join(repoRoot, relFile)
-    if (!fs.existsSync(srcFull)) continue
-    const relUnderDocs = relFile.replace(/^docs\//, '')
+  const docsRoot = path.join(repoRoot, 'docs')
+  for (const f of collectMediaAssetsRecursive(docsRoot, repoRoot)) {
+    const relUnderDocs = f.repoRel.replace(/^docs\//, '')
     const destFull = path.join(destBase, relUnderDocs)
     ensureDir(path.dirname(destFull))
-    fs.copyFileSync(srcFull, destFull)
-    assetMap.set(relFile, `/assets/${project.id}/${relUnderDocs}`)
+    fs.copyFileSync(f.full, destFull)
+    assetMap.set(f.repoRel, `/assets/${project.id}/${relUnderDocs}`)
   }
 
   return assetMap
@@ -293,7 +472,6 @@ function rewriteTarget(rawTarget, ctx) {
     return `${ctx.assetMap.get(cleanResolved)}${suffix}`
   }
 
-  // Fallback to GitHub blob/tree URL so no link is ever broken
   const localPath = path.join(ctx.repoRoot, cleanResolved)
   const isDir =
     trimmed.endsWith('/') ||
@@ -351,7 +529,6 @@ function findMatchingParen(str, openIdx) {
 
 function rewritePlainText(text, ctx) {
   let out = text
-  // Reference link definitions: [ref]: url
   out = out.replace(
     /^(\s*\[[^\]]+\]:\s*)(<[^>]+>|\S+)/gm,
     (match, prefix, target) => {
@@ -364,7 +541,6 @@ function rewritePlainText(text, ctx) {
     },
   )
 
-  // HTML attributes: href="...", src="...", poster="..."
   out = out.replace(
     /\b(href|src|poster)=("([^"]+)"|'([^']+)')/g,
     (match, attr, quoted, dbl, sgl) => {
@@ -376,7 +552,6 @@ function rewritePlainText(text, ctx) {
     },
   )
 
-  // Escape raw Vue mustache syntax {{ ... }} in prose so VitePress SFC doesn't crash
   out = out.replace(/\{\{/g, '&#123;&#123;').replace(/\}\}/g, '&#125;&#125;')
   return out
 }
@@ -393,7 +568,6 @@ function rewriteProseChunk(chunk, ctx) {
   }
 
   while (i < chunk.length) {
-    // Skip inline code spans untouched
     if (chunk[i] === '`') {
       let ticks = 1
       while (chunk[i + ticks] === '`') ticks++
@@ -407,7 +581,6 @@ function rewriteProseChunk(chunk, ctx) {
       }
     }
 
-    // Match markdown link or image: [label](target) or ![alt](target)
     const isImage = chunk[i] === '!' && chunk[i + 1] === '['
     const isLink = chunk[i] === '['
     if (isImage || isLink) {
@@ -486,13 +659,19 @@ function rewriteMarkdown(content, ctx) {
   return out.join('\n')
 }
 
-function buildIndexBanner(project, lang) {
+function buildIndexBanner(project, lang, gitMeta) {
   const b = project.banner[lang]
   const zh = lang === 'zh'
   const repoUrl = `https://github.com/${project.repo}`
+  const commitUrl = gitMeta.sha ? `${repoUrl}/commit/${gitMeta.sha}` : repoUrl
+  const syncBadge = gitMeta.shortSha
+    ? `  <div class="se-sync-meta"><span>${zh ? '自动同步自' : 'Synced from'}</span> <a href="${commitUrl}" target="_blank" rel="noreferrer"><code>${project.branch}@${gitMeta.shortSha}</code></a>${gitMeta.date ? `<span>· ${gitMeta.date}</span>` : ''}</div>`
+    : ''
+
   return [
     '<div class="se-project-banner">',
     `  <p style="margin:0;color:var(--vp-c-text-2);line-height:1.65;">${b.tagline}</p>`,
+    syncBadge,
     '  <div class="se-project-banner-links">',
     `    <a class="se-btn-primary" href="${b.quickstart}">${zh ? '快速开始' : 'Quickstart'}</a>`,
     `    <a class="se-btn-secondary" href="${b.architecture}">${zh ? '架构与设计' : 'Architecture'}</a>`,
@@ -502,21 +681,92 @@ function buildIndexBanner(project, lang) {
     '',
     `<p><img src="${b.preview}" alt="${b.previewAlt}" style="border-radius:12px;border:1px solid var(--vp-c-divider);width:100%;" /></p>`,
     '',
-  ].join('\n')
+  ]
+    .filter((line) => line !== '')
+    .join('\n')
+}
+
+function injectFrontmatterEditUrl(markdown, editUrl) {
+  const fmMatch = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/)
+  if (fmMatch) {
+    const body = markdown.slice(fmMatch[0].length)
+    return `---\n${fmMatch[1]}\neditUrl: ${JSON.stringify(editUrl)}\n---\n${body}`
+  }
+  return `---\neditUrl: ${JSON.stringify(editUrl)}\n---\n\n${markdown}`
 }
 
 function injectBannerAfterH1(markdown, bannerHtml) {
   const lines = markdown.split('\n')
   const h1Index = lines.findIndex((l) => /^#\s+/.test(l))
   if (h1Index === -1) {
-    return `${bannerHtml}\n${markdown}`
+    return `${bannerHtml}\n\n${markdown}`
   }
   lines.splice(h1Index + 1, 0, '', bannerHtml)
   return lines.join('\n')
 }
 
-function syncProject(project) {
+function buildDynamicSidebar(project, lang, docEntries) {
+  const bySlug = new Map()
+  for (const entry of docEntries) {
+    if (entry.lang === lang) bySlug.set(entry.slug, entry)
+  }
+
+  const seen = new Set()
+  const groups = []
+
+  for (const group of project.sidebarGroups) {
+    const items = []
+    for (const item of group.items) {
+      const entry = bySlug.get(item.slug)
+      if (!entry) continue
+      seen.add(item.slug)
+      items.push({
+        text: item[lang],
+        link: entry.siteUrl,
+      })
+    }
+    if (items.length > 0) {
+      groups.push({
+        text: group.title[lang],
+        items,
+      })
+    }
+  }
+
+  // Auto-discover any newly added upstream docs not listed in curated sidebarGroups
+  const discovered = []
+  for (const [slug, entry] of bySlug.entries()) {
+    if (seen.has(slug)) continue
+    discovered.push({
+      slug,
+      text: entry.title,
+      link: entry.siteUrl,
+    })
+  }
+  discovered.sort((a, b) => a.slug.localeCompare(b.slug))
+
+  if (discovered.length > 0) {
+    groups.push({
+      text: lang === 'zh' ? '更多文档' : 'More Guides',
+      items: discovered.map(({ text, link }) => ({ text, link })),
+    })
+  }
+
+  // Append upstream repo links
+  groups.push({
+    text: project.repoLinks.title[lang],
+    items: project.repoLinks.items.map((item) => ({
+      text: item[lang],
+      link: item.link,
+    })),
+  })
+
+  return groups
+}
+
+function syncProject(project, syncMeta, sidebars) {
   const repoRoot = resolveRepoCheckout(project)
+  const gitMeta = readGitMeta(repoRoot)
   const docEntries = discoverDocs(project, repoRoot)
   const assetMap = copyAssets(project, repoRoot)
 
@@ -530,6 +780,8 @@ function syncProject(project) {
 
   for (const entry of docEntries) {
     const raw = fs.readFileSync(entry.sourceFull, 'utf8')
+    entry.title = extractH1Title(raw, entry.slug)
+
     const sourceDirPosix = path.posix.dirname(entry.repoRel)
     let rewritten = rewriteMarkdown(raw, {
       repo: project.repo,
@@ -541,19 +793,81 @@ function syncProject(project) {
     })
 
     if (entry.slug === 'index') {
-      rewritten = injectBannerAfterH1(rewritten, buildIndexBanner(project, entry.lang))
+      rewritten = injectBannerAfterH1(rewritten, buildIndexBanner(project, entry.lang, gitMeta))
     }
+
+    const editUrl = `https://github.com/${project.repo}/edit/${project.branch}/${entry.repoRel}`
+    rewritten = injectFrontmatterEditUrl(rewritten, editUrl)
 
     ensureDir(path.dirname(entry.destFull))
     fs.writeFileSync(entry.destFull, rewritten, 'utf8')
+
+    syncMeta.pages[entry.destRel] = {
+      project: project.id,
+      repo: project.repo,
+      branch: project.branch,
+      repoRel: entry.repoRel,
+      editUrl,
+      blobUrl: `https://github.com/${project.repo}/blob/${project.branch}/${entry.repoRel}`,
+      sha: gitMeta.sha,
+      shortSha: gitMeta.shortSha,
+      date: gitMeta.date,
+    }
   }
 
+  sidebars.en[`/${project.id}/`] = buildDynamicSidebar(project, 'en', docEntries)
+  sidebars.zh[`/zh/${project.id}/`] = buildDynamicSidebar(project, 'zh', docEntries)
+
+  syncMeta.projects[project.id] = {
+    repo: project.repo,
+    branch: project.branch,
+    sha: gitMeta.sha,
+    shortSha: gitMeta.shortSha,
+    date: gitMeta.date,
+    docCount: docEntries.length,
+    assetCount: assetMap.size,
+  }
+  syncMeta.totalDocs += docEntries.length
+  syncMeta.totalAssets += assetMap.size
+
   console.log(
-    `[sync] ${project.id}: synced ${docEntries.length} docs and ${assetMap.size} assets`,
+    `[sync] ${project.id} (${project.branch}@${gitMeta.shortSha || 'unknown'}): synced ${docEntries.length} docs and ${assetMap.size} assets`,
   )
 }
 
-for (const project of PROJECTS) {
-  syncProject(project)
+const syncMeta = {
+  generatedAt: new Date().toISOString(),
+  totalDocs: 0,
+  totalAssets: 0,
+  projects: {},
+  pages: {},
 }
-console.log('[sync] All projects synced successfully.')
+
+const sidebars = {
+  en: {},
+  zh: {},
+}
+
+for (const project of PROJECTS) {
+  syncProject(project, syncMeta, sidebars)
+}
+
+ensureDir(GENERATED_DIR)
+fs.writeFileSync(path.join(GENERATED_DIR, 'sidebars.json'), JSON.stringify(sidebars, null, 2))
+fs.writeFileSync(path.join(GENERATED_DIR, 'sync-meta.json'), JSON.stringify(syncMeta, null, 2))
+
+// Publish lightweight upstream SHA manifest at /sync-meta.json for CI change-detection
+const publicManifest = {
+  generatedAt: syncMeta.generatedAt,
+  totalDocs: syncMeta.totalDocs,
+  totalAssets: syncMeta.totalAssets,
+  projects: syncMeta.projects,
+}
+fs.writeFileSync(
+  path.join(DOCS_DIR, 'public', 'sync-meta.json'),
+  JSON.stringify(publicManifest, null, 2),
+)
+
+console.log(
+  `[sync] Generated dynamic sidebars and sync metadata (${syncMeta.totalDocs} docs, ${syncMeta.totalAssets} assets).`,
+)
