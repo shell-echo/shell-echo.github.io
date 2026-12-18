@@ -8,7 +8,7 @@ hero:
   text: 可组合 AI Agent 与浏览器基础设施
   tagline: 面向多租户 AI Agent 治理、零信任 Linux 沙箱执行与授权浏览器客户端的开源基础设施体系。
   image:
-    src: /logo.svg
+    src: /logo.png
     alt: shell-echo
   actions:
     - theme: brand

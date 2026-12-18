@@ -8,7 +8,7 @@ hero:
   text: Composable AI Agent & Browser Infrastructure
   tagline: Open-source building blocks for governed multi-tenant agent execution, zero-trust Linux sandboxes, and authorized browser-client foundations.
   image:
-    src: /logo.svg
+    src: /logo.png
     alt: shell-echo
   actions:
     - theme: brand
