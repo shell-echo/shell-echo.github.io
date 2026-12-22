@@ -194,6 +194,8 @@ const PROJECTS = [
     branch: 'main',
     localDir: path.resolve(ROOT, '../browser-client'),
     layout: 'subdir',
+    logo: '/assets/browser-client/assets/logo.png',
+    logoAlt: 'Browser Client logo',
     banner: {
       en: {
         tagline:

@@ -86,6 +86,7 @@ const content = computed(() => {
         {
           title: 'Browser Client',
           role: '客户端与扩展层',
+          logo: '/assets/browser-client/assets/logo.png',
           description:
             'Next.js Web、React 管理后台与 Chrome/Edge MV3 扩展一体化 TypeScript Monorepo，内置授权 Port SDK 与 Browser Agent 能力层。',
           image: '/assets/browser-client/images/web-dark.png',
@@ -190,6 +191,7 @@ const content = computed(() => {
       {
         title: 'Browser Client',
         role: 'Client Surface',
+        logo: '/assets/browser-client/assets/logo.png',
         description:
           'TypeScript monorepo starter for Next.js web apps, React admin dashboards, and Chrome/Edge MV3 extensions with permissioned Port SDK and Browser Agent capabilities.',
         image: '/assets/browser-client/images/web-dark.png',
