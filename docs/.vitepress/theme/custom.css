@@ -537,6 +537,49 @@ body {
   margin: 0 0 1.5rem;
 }
 
+.se-project-banner-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+}
+
+.se-project-banner-logo {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.se-project-banner-logo img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 14px !important;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.18));
+}
+
+.se-project-banner-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .se-project-banner-inner {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .se-project-banner-logo,
+  .se-project-banner-logo img {
+    width: 52px;
+    height: 52px;
+  }
+}
+
 .se-sync-meta {
   display: inline-flex;
   flex-wrap: wrap;
@@ -908,6 +951,22 @@ body {
   margin-bottom: 0.6rem;
 }
 
+.se-project-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.se-project-logo {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  object-fit: contain;
+  border-radius: 7px;
+  margin: 0 !important;
+}
+
 .se-project-title,
 .vp-doc .se-project-title {
   margin: 0;
@@ -1058,6 +1117,21 @@ body {
 
 .se-table tbody tr:hover td {
   background: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+.se-table-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.se-table-logo {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  object-fit: contain;
+  border-radius: 5px;
+  margin: 0 !important;
 }
 
 .se-table-muted {

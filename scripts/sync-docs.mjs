@@ -38,6 +38,8 @@ const PROJECTS = [
     branch: 'main',
     localDir: path.resolve(ROOT, '../sandbox'),
     layout: 'suffix',
+    logo: '/assets/sandbox/assets/logo.png',
+    logoAlt: 'Sandbox logo',
     banner: {
       en: {
         tagline:
@@ -123,6 +125,8 @@ const PROJECTS = [
     branch: 'main',
     localDir: path.resolve(ROOT, '../veronica'),
     layout: 'suffix',
+    logo: '/assets/veronica/assets/logo.png',
+    logoAlt: 'Veronica logo',
     banner: {
       en: {
         tagline:
@@ -665,17 +669,25 @@ function buildIndexBanner(project, lang, gitMeta) {
   const repoUrl = `https://github.com/${project.repo}`
   const commitUrl = gitMeta.sha ? `${repoUrl}/commit/${gitMeta.sha}` : repoUrl
   const syncBadge = gitMeta.shortSha
-    ? `  <div class="se-sync-meta"><span>${zh ? '自动同步自' : 'Synced from'}</span> <a href="${commitUrl}" target="_blank" rel="noreferrer"><code>${project.branch}@${gitMeta.shortSha}</code></a>${gitMeta.date ? `<span>· ${gitMeta.date}</span>` : ''}</div>`
+    ? `      <div class="se-sync-meta"><span>${zh ? '自动同步自' : 'Synced from'}</span> <a href="${commitUrl}" target="_blank" rel="noreferrer"><code>${project.branch}@${gitMeta.shortSha}</code></a>${gitMeta.date ? `<span>· ${gitMeta.date}</span>` : ''}</div>`
+    : ''
+  const logoHtml = project.logo
+    ? `    <div class="se-project-banner-logo"><img src="${project.logo}" alt="${project.logoAlt || project.id}" /></div>`
     : ''
 
   return [
     '<div class="se-project-banner">',
-    `  <p style="margin:0;color:var(--vp-c-text-2);line-height:1.65;">${b.tagline}</p>`,
+    '  <div class="se-project-banner-inner">',
+    logoHtml,
+    '    <div class="se-project-banner-content">',
+    `      <p style="margin:0;color:var(--vp-c-text-2);line-height:1.65;">${b.tagline}</p>`,
     syncBadge,
-    '  <div class="se-project-banner-links">',
-    `    <a class="se-btn-primary" href="${b.quickstart}">${zh ? '快速开始' : 'Quickstart'}</a>`,
-    `    <a class="se-btn-secondary" href="${b.architecture}">${zh ? '架构与设计' : 'Architecture'}</a>`,
-    `    <a class="se-btn-secondary" href="${repoUrl}" target="_blank" rel="noreferrer">GitHub ↗</a>`,
+    '      <div class="se-project-banner-links">',
+    `        <a class="se-btn-primary" href="${b.quickstart}">${zh ? '快速开始' : 'Quickstart'}</a>`,
+    `        <a class="se-btn-secondary" href="${b.architecture}">${zh ? '架构与设计' : 'Architecture'}</a>`,
+    `        <a class="se-btn-secondary" href="${repoUrl}" target="_blank" rel="noreferrer">GitHub ↗</a>`,
+    '      </div>',
+    '    </div>',
     '  </div>',
     '</div>',
     '',

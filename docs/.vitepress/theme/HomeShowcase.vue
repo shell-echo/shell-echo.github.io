@@ -11,6 +11,7 @@ const props = defineProps<{
 interface ProjectCard {
   title: string
   role: string
+  logo?: string
   description: string
   image: string
   imageAlt: string
@@ -51,6 +52,7 @@ const content = computed(() => {
         {
           title: 'Sandbox',
           role: '执行沙箱层',
+          logo: '/assets/sandbox/assets/logo.png',
           description:
             '零信任可组合 Linux 沙箱，支持代码终端、云浏览器、30fps XFCE 云桌面、按需 VS Code / Jupyter 与同屏人工接管。',
           image: '/assets/sandbox/assets/demos/workbench-demo.zh-CN.gif',
@@ -67,6 +69,7 @@ const content = computed(() => {
         {
           title: 'Veronica',
           role: '治理与控制面',
+          logo: '/assets/veronica/assets/logo.png',
           description:
             '多租户 AI Agent 执行平台与大模型网关，提供 Tenant RBAC、硬预算熔断、OpenAI/MCP 协议、Web Studio 与 Python/Go 离线审计。',
           image: '/assets/veronica/assets/studio-control-plane.png',
@@ -153,6 +156,7 @@ const content = computed(() => {
       {
         title: 'Sandbox',
         role: 'Execution Layer',
+        logo: '/assets/sandbox/assets/logo.png',
         description:
           'Zero-trust composable Linux sandboxes for coding, cloud browsers, 30fps XFCE desktops, and on-demand VS Code / Jupyter with same-screen human takeover.',
         image: '/assets/sandbox/assets/demos/workbench-demo.gif',
@@ -169,6 +173,7 @@ const content = computed(() => {
       {
         title: 'Veronica',
         role: 'Governance Plane',
+        logo: '/assets/veronica/assets/logo.png',
         description:
           'Governed multi-tenant AI Agent runtime and LLM gateway with Tenant RBAC, hard token-budget circuit breaking, OpenAI/MCP APIs, Web Studio, and offline Python/Go audit.',
         image: '/assets/veronica/assets/studio-control-plane.png',
@@ -298,7 +303,15 @@ const content = computed(() => {
           </div>
           <div class="se-project-body">
             <div class="se-project-top">
-              <h3 class="se-project-title">{{ proj.title }}</h3>
+              <div class="se-project-heading">
+                <img
+                  v-if="proj.logo"
+                  class="se-project-logo"
+                  :src="proj.logo"
+                  :alt="`${proj.title} logo`"
+                />
+                <h3 class="se-project-title">{{ proj.title }}</h3>
+              </div>
               <span class="se-project-role">{{ proj.role }}</span>
             </div>
             <p class="se-project-desc">{{ proj.description }}</p>
@@ -352,7 +365,17 @@ const content = computed(() => {
           </thead>
           <tbody>
             <tr v-for="proj in content.projects" :key="proj.title">
-              <td><strong>{{ proj.title }}</strong></td>
+              <td>
+                <div class="se-table-project">
+                  <img
+                    v-if="proj.logo"
+                    class="se-table-logo"
+                    :src="proj.logo"
+                    :alt="`${proj.title} logo`"
+                  />
+                  <strong>{{ proj.title }}</strong>
+                </div>
+              </td>
               <td class="se-table-muted">{{ proj.role }}</td>
               <td class="se-table-mono se-table-muted">{{ proj.stack }}</td>
               <td class="se-table-mono se-table-muted">{{ proj.protocols }}</td>
