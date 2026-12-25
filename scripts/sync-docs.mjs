@@ -73,6 +73,7 @@ const PROJECTS = [
         items: [
           { slug: 'composable-capabilities', en: 'Composable Capabilities', zh: '可组合能力层' },
           { slug: 'capability-plugin-standard', en: 'Capability Plugin Standard', zh: '能力插件标准' },
+          { slug: 'pod-runtime', en: 'Pod Runtime & Extensions', zh: '多容器 Pod 运行时与扩展' },
           { slug: 'streaming-and-recording', en: 'Streaming & Recording', zh: '实时视频流与录制' },
           { slug: 'workspace-storage', en: 'Workspace Storage', zh: '工作区存储' },
         ],
@@ -89,6 +90,7 @@ const PROJECTS = [
       {
         title: { en: 'Security, Ops & Integrations', zh: '安全、运维与集成' },
         items: [
+          { slug: 'fleet-console', en: 'Fleet Console (Optional)', zh: 'Fleet Console（可选运维台）' },
           { slug: 'security', en: 'Security', zh: '安全模型' },
           { slug: 'roles-and-processes', en: 'Roles & Processes', zh: '角色与进程' },
           { slug: 'operations', en: 'Operations', zh: '运维手册' },
@@ -115,6 +117,11 @@ const PROJECTS = [
           en: 'Interactive Workbench Demos',
           zh: '交互式工作台示例',
           link: 'https://github.com/shell-echo/sandbox/blob/main/examples/demo/README.md',
+        },
+        {
+          en: 'Fleet Console Examples',
+          zh: 'Fleet Console 示例',
+          link: 'https://github.com/shell-echo/sandbox/blob/main/examples/fleet-console/README.md',
         },
       ],
     },
