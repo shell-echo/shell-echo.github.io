@@ -123,6 +123,11 @@ const PROJECTS = [
           zh: 'Fleet Console 示例',
           link: 'https://github.com/shell-echo/sandbox/blob/main/examples/fleet-console/README.md',
         },
+        {
+          en: 'Production Coding Onboarding',
+          zh: '生产四角色 Coding 引导示例',
+          link: 'https://github.com/shell-echo/sandbox/blob/main/examples/production-coding/README.md',
+        },
       ],
     },
   },
