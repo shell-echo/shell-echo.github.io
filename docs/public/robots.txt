@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shell-echo.github.io/sitemap.xml
